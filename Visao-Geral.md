@@ -4,7 +4,7 @@
 
 O Ouve.AI é um **monolito modular em camadas**, com um front-end SPA separado. Um único deploy de back-end e um único banco de dados atendem todos os módulos. Para uma equipe de 4 pessoas e prazo curto, isso evita o custo de rede, orquestração e observabilidade distribuída dos microsserviços, sem abrir mão de isolamento entre responsabilidades.
 
-![Organização top-down](Teste-ES2.wiki\diagramas)
+![Organização](diagramas/01-visao-geral-modulos.png)
 
 ### Módulos
 
