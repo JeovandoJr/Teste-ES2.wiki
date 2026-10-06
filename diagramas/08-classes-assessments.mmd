@@ -1,0 +1,25 @@
+classDiagram
+    class PlacementService {
+        +start_test(user_id) Test
+        +submit(test_id, answers) Level
+    }
+    class QuizService {
+        +get_quiz(story_id) Quiz
+        +submit_attempt(user_id, quiz_id, answers) QuizAttempt
+    }
+    class LevelCalculator {
+        +calculate(history) Level
+    }
+    class Challenge {
+        +kind
+        +goal
+        +is_completed(progress) bool
+    }
+    class UserService {
+        +update_level(user_id, level)
+    }
+
+    PlacementService --> LevelCalculator
+    QuizService --> LevelCalculator
+    QuizService --> Challenge
+    LevelCalculator ..> UserService : atualiza nível

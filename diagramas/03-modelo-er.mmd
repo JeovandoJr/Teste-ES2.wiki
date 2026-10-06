@@ -1,0 +1,75 @@
+erDiagram
+    USER ||--o{ LISTENING_FILTER : cria
+    USER ||--o{ PLAYBACK_PROGRESS : tem
+    USER ||--o{ QUIZ_ATTEMPT : realiza
+    STORY ||--|{ SEGMENT : "é dividida em"
+    STORY ||--o{ QUIZ : possui
+    SEGMENT ||--o{ ANNOTATION : contém
+    SEGMENT ||--o{ AUDIO_ASSET : "gera (por filtro)"
+    LISTENING_FILTER ||--o{ AUDIO_ASSET : "define composição"
+    QUIZ ||--o{ QUIZ_ATTEMPT : recebe
+
+    USER {
+        uuid id PK
+        string email
+        string password_hash
+        string native_lang
+        string target_lang
+        string level
+    }
+    STORY {
+        uuid id PK
+        string title
+        string base_lang
+        string level
+        string status
+    }
+    SEGMENT {
+        uuid id PK
+        uuid story_id FK
+        int position
+        text text_pt
+        text text_en
+    }
+    ANNOTATION {
+        uuid id PK
+        uuid segment_id FK
+        string kind "phrasal_verb, hard_word, advanced"
+        string cefr_level
+        int start_char
+        int end_char
+        string translation
+    }
+    LISTENING_FILTER {
+        uuid id PK
+        uuid user_id FK
+        string base_lang
+        jsonb rules "tipos de trecho e densidade"
+        string voice_id
+    }
+    AUDIO_ASSET {
+        uuid id PK
+        uuid segment_id FK
+        string cache_key "hash(texto composto+voz+lingua)"
+        string storage_url
+        int duration_ms
+        string status
+    }
+    PLAYBACK_PROGRESS {
+        uuid id PK
+        uuid user_id FK
+        uuid story_id FK
+        int position_ms
+        float speed
+    }
+    QUIZ {
+        uuid id PK
+        uuid story_id FK
+        jsonb questions
+    }
+    QUIZ_ATTEMPT {
+        uuid id PK
+        uuid user_id FK
+        uuid quiz_id FK
+        float score
+    }

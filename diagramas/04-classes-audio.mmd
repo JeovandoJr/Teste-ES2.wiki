@@ -1,0 +1,85 @@
+﻿classDiagram
+    direction TB
+
+    class AudioRouter {
+        +request_audio(story_id, filter_id)
+        +get_status(story_id)
+        +get_segment_audio(segment_id)
+    }
+
+    class AudioGenerationFacade {
+        -composer: AudioComposer
+        -tts: TTSProvider
+        -storage: ObjectStorage
+        -assets: AudioAssetRepository
+        +generate(story_id, filter_id) None
+        +get_segment_audio(segment_id, filter_id) AudioAsset
+    }
+
+    class AudioComposer {
+        -factory: SwapStrategyFactory
+        +compose(segment, filter) ComposedText
+    }
+
+    class SwapStrategy {
+        <<interface>>
+        +select(annotations, rule) list~Annotation~
+    }
+    class PhrasalVerbStrategy
+    class HardWordStrategy
+    class AdvancedVocabStrategy
+
+    class SwapStrategyFactory {
+        +create(kind: str) SwapStrategy
+    }
+
+    class TTSProvider {
+        <<interface>>
+        +synthesize(ssml_or_text, voice_id) bytes
+        +supports_inline_language() bool
+    }
+    class AzureTTSAdapter
+    class OpenAITTSAdapter
+    class ElevenLabsAdapter
+    class FakeTTSProvider
+
+    class ObjectStorage {
+        <<interface>>
+        +put(key, data) url
+        +signed_url(key) url
+    }
+    class S3Storage
+
+    class AudioAssetRepository {
+        +find_by_cache_key(key) AudioAsset
+        +save(asset)
+    }
+
+    class Settings {
+        <<Singleton>>
+        +get_settings() Settings
+    }
+
+    AudioRouter --> AudioGenerationFacade
+    AudioGenerationFacade --> AudioComposer
+    AudioGenerationFacade --> TTSProvider
+    AudioGenerationFacade --> ObjectStorage
+    AudioGenerationFacade --> AudioAssetRepository
+    AudioComposer --> SwapStrategyFactory
+    SwapStrategyFactory ..> SwapStrategy : cria
+    SwapStrategy <|.. PhrasalVerbStrategy
+    SwapStrategy <|.. HardWordStrategy
+    SwapStrategy <|.. AdvancedVocabStrategy
+    TTSProvider <|.. AzureTTSAdapter
+    TTSProvider <|.. OpenAITTSAdapter
+    TTSProvider <|.. ElevenLabsAdapter
+    TTSProvider <|.. FakeTTSProvider
+    ObjectStorage <|.. S3Storage
+    AudioGenerationFacade ..> Settings
+
+    note for AudioGenerationFacade "PADRÃO FACADE: um único método generate() esconde NLP, composição, TTS, upload e persistência. O Router não conhece nenhuma etapa."
+    note for SwapStrategy "PADRÃO STRATEGY: cada tipo de filtro (Cenários A, B e C) é uma estratégia intercambiável de seleção de trechos."
+    note for SwapStrategyFactory "PADRÃO FACTORY METHOD: escolhe a estratégia a partir da regra do filtro."
+    note for TTSProvider "PADRÃO ADAPTER: cada fornecedor com API própria é adaptado à interface única TTSProvider. FakeTTSProvider serve aos testes."
+    note for Settings "PADRÃO SINGLETON: configuração única por processo (Pydantic Settings + lru_cache)."
+

@@ -1,0 +1,20 @@
+flowchart TD
+    A([Início: segmento + filtro]) --> B[Carregar anotações do segmento]
+    B --> C{Filtro tem regras?}
+    C -- não --> H[Usar texto no idioma base]
+    C -- sim --> D[Para cada regra: criar estratégia pela fábrica]
+    D --> E[Estratégia seleciona trechos a trocar]
+    E --> F[Resolver sobreposições e aplicar densidade]
+    F --> G[Montar texto com marcação SSML de idioma]
+    G --> I[Calcular hash do texto composto + voz]
+    H --> I
+    I --> J{Áudio em cache?}
+    J -- sim --> K[Reutilizar áudio]
+    J -- não --> L[Chamar TTSProvider com a mesma voz]
+    L --> M{Provedor aceita idioma inline?}
+    M -- sim --> N[Uma chamada para a frase inteira]
+    M -- não --> O[Sintetizar trechos separados e unir com crossfade]
+    N --> P[Salvar no storage e registrar AudioAsset]
+    O --> P
+    K --> Q([Fim: áudio da frase pronto])
+    P --> Q

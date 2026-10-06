@@ -1,0 +1,13 @@
+flowchart LR
+    audio --> catalog
+    audio --> filters
+    audio --> integrations
+    player --> catalog
+    player --> audio
+    assessments --> catalog
+    assessments --> users
+    filters --> users
+    catalog --> integrations
+    users --> core
+    auth --> users
+    auth --> core

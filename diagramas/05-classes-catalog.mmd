@@ -1,0 +1,35 @@
+classDiagram
+    class ContentExtractor {
+        <<interface>>
+        +extract(source: str) str
+    }
+    class RawTextExtractor
+    class WebArticleExtractor
+    class PdfExtractor
+
+    class ExtractorFactory {
+        +create(source: str) ContentExtractor
+    }
+
+    class TextAnnotator {
+        -nlp_en
+        -nlp_pt
+        -llm: LLMProvider
+        +annotate(segment) list~Annotation~
+    }
+
+    class StoryService {
+        -factory: ExtractorFactory
+        -annotator: TextAnnotator
+        -repo: StoryRepository
+        +import_story(source) Story
+    }
+
+    ContentExtractor <|.. RawTextExtractor
+    ContentExtractor <|.. WebArticleExtractor
+    ContentExtractor <|.. PdfExtractor
+    ExtractorFactory ..> ContentExtractor : cria
+    StoryService --> ExtractorFactory
+    StoryService --> TextAnnotator
+
+    note for ExtractorFactory "FACTORY METHOD + STRATEGY: novo tipo de fonte = nova classe + uma linha na fábrica."

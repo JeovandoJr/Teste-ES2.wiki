@@ -1,0 +1,39 @@
+flowchart LR
+    subgraph CLI[Dispositivo do usuário]
+        BR[Navegador web / PWA<br/>React SPA + player de áudio]
+    end
+
+    subgraph CDN[Vercel · CDN global]
+        FEH[Arquivos estáticos do front-end]
+    end
+
+    subgraph PAAS[Render / Railway · contêiner Docker]
+        APIC[Contêiner API<br/>FastAPI + Uvicorn<br/>módulos + BackgroundTasks]
+    end
+
+    subgraph DBS[Neon / Supabase]
+        PG[(PostgreSQL)]
+    end
+
+    subgraph OBJS[Cloudflare R2 / Supabase Storage]
+        OBJ[(Bucket de áudios<br/>compatível com S3)]
+    end
+
+    subgraph EXT[Serviços de terceiros]
+        TTS[[API de TTS multilíngue]]
+        LLM[[API de LLM]]
+    end
+
+    subgraph CI[GitHub]
+        GH[Repositório + Actions<br/>build, testes e deploy]
+    end
+
+    BR -- "HTTPS: carrega a SPA" --> FEH
+    BR -- "HTTPS REST/JSON + JWT" --> APIC
+    BR -- "HTTPS: streaming de áudio (URL assinada)" --> OBJ
+    APIC -- "TCP/TLS: SQL" --> PG
+    APIC -- "API S3: upload e URL assinada" --> OBJ
+    APIC -- "HTTPS" --> TTS
+    APIC -- "HTTPS" --> LLM
+    GH -. "deploy contínuo" .-> FEH
+    GH -. "deploy contínuo" .-> APIC

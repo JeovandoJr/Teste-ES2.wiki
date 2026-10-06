@@ -1,0 +1,35 @@
+sequenceDiagram
+    actor U as Usuário
+    participant FE as Front-end
+    participant R as AudioRouter
+    participant F as AudioGenerationFacade
+    participant C as AudioComposer
+    participant DB as Repository / PostgreSQL
+    participant T as TTSProvider (Adapter)
+    participant S as ObjectStorage
+
+    U->>FE: Escolhe história e confirma Filtro de Audição
+    FE->>R: POST /stories/{id}/audio (filter_id)
+    R-->>FE: 202 Accepted (status: generating)
+    R->>F: generate(story_id, filter_id) [em background]
+
+    loop para cada segmento (frase)
+        F->>C: compose(segment, filter)
+        C-->>F: texto composto (SSML com troca de idioma)
+        F->>DB: find_by_cache_key(hash)
+        alt já existe em cache
+            DB-->>F: AudioAsset
+        else não existe
+            F->>T: synthesize(texto composto, voice_id)
+            T-->>F: bytes de áudio
+            F->>S: put(key, bytes)
+            S-->>F: url
+            F->>DB: save(AudioAsset, status=ready)
+        end
+    end
+
+    loop polling
+        FE->>R: GET /stories/{id}/audio/status
+        R-->>FE: segmentos prontos
+    end
+    FE->>U: Inicia reprodução assim que o 1º segmento estiver pronto
