@@ -4,38 +4,7 @@
 
 O Ouve.AI é um **monolito modular em camadas**, com um front-end SPA separado. Um único deploy de back-end e um único banco de dados atendem todos os módulos. Para uma equipe de 4 pessoas e prazo curto, isso evita o custo de rede, orquestração e observabilidade distribuída dos microsserviços, sem abrir mão de isolamento entre responsabilidades.
 
-```mermaid
-flowchart TB
-    U[Usuário] --> FE
-
-    subgraph FE[Front-end · React SPA]
-        direction LR
-        F1[Dashboard] --- F2[Filtro de Audição] --- F3[Player] --- F4[Quiz / Desafios]
-    end
-
-    FE -- "HTTPS / REST + JSON (JWT)" --> API
-
-    subgraph API[Back-end · FastAPI · monolito modular]
-        direction TB
-        subgraph MOD[modules]
-            direction LR
-            AUTH[auth] --- USERS[users] --- CAT[catalog] --- FIL[filters]
-            AUD[audio] --- PLY[player] --- ASS[assessments]
-        end
-        subgraph INT[integrations]
-            direction LR
-            TTS[tts] --- LLM[llm] --- NLP[nlp] --- STO[storage]
-        end
-        CORE[core: config, db, security, DI]
-        MOD --> INT
-        MOD --> CORE
-    end
-
-    API --> DB[(PostgreSQL)]
-    STO --> OBJ[(Armazenamento de objetos S3)]
-    TTS --> EXT1[[API de TTS multilíngue]]
-    LLM --> EXT2[[API de LLM]]
-```
+![Organização top-down](Teste-ES2.wiki\diagramas)
 
 ### Módulos
 
