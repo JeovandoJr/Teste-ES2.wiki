@@ -33,7 +33,7 @@ Plataforma de streaming de áudio no estilo podcast, voltada ao aprendizado de i
 
 **Não funcionais**
 
-- RNF01 Início da reprodução em até 3 s para conteúdo já em cache. Para conteúdo novo, gerar a primeira frase e tocar enquanto as demais são geradas (streaming por segmento).
+- Início da reprodução em até 3 s para conteúdo já em cache. Para conteúdo novo, gerar a primeira frase e tocar enquanto as demais são geradas (streaming por segmento).
 - Transições de idioma sem silêncio ou salto perceptível (crossfade de até 80 ms ou síntese única com SSML).
 - Mesma identidade de voz nos dois idiomas.
 - Senhas com hash (argon2), tokens JWT de curta duração, HTTPS.
