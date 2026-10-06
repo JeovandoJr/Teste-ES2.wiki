@@ -22,24 +22,24 @@ Plataforma de streaming de áudio no estilo podcast, voltada ao aprendizado de i
 
 **Funcionais**
 
-- RF01 Cadastro, login e perfil do usuário.
-- RF02 Catálogo de histórias com busca e filtro por nível.
-- RF03 Painel de Filtro de Audição: idioma principal, tipo de trecho a trocar (phrasal verbs, palavras difíceis, vocabulário avançado) e densidade.
-- RF04 Reprodução com pausa, avanço/retorno de 15 s e velocidade.
-- RF05 Mistura de idiomas na mesma faixa, com a mesma voz.
-- RF06 Teste de nivelamento e cálculo de nível do usuário.
-- RF07 Quizzes e desafios por história, com progresso e histórico.
-- RF08 Salvar e reutilizar perfis de filtro.
+- Cadastro, login e perfil do usuário.
+- Catálogo de histórias com busca e filtro por nível.
+- Painel de Filtro de Audição: idioma principal, tipo de trecho a trocar (phrasal verbs, palavras difíceis, vocabulário avançado) e densidade.
+- Reprodução com pausa, avanço/retorno de 15 s e velocidade.
+- Mistura de idiomas na mesma faixa, com a mesma voz.
+- Teste de nivelamento e cálculo de nível do usuário.
+- Quizzes e desafios por história, com progresso e histórico.
+- Salvar e reutilizar perfis de filtro.
 
 **Não funcionais**
 
 - RNF01 Início da reprodução em até 3 s para conteúdo já em cache. Para conteúdo novo, gerar a primeira frase e tocar enquanto as demais são geradas (streaming por segmento).
-- RNF02 Transições de idioma sem silêncio ou salto perceptível (crossfade de até 80 ms ou síntese única com SSML).
-- RNF03 Mesma identidade de voz nos dois idiomas.
-- RNF04 Senhas com hash (argon2), tokens JWT de curta duração, HTTPS.
-- RNF05 Custo de TTS controlado por cache e reuso de segmentos.
-- RNF06 Troca de provedor de TTS/LLM sem alterar regras de negócio.
-- RNF07 Ambiente reproduzível (Docker) para toda a equipe.
+- Transições de idioma sem silêncio ou salto perceptível (crossfade de até 80 ms ou síntese única com SSML).
+- Mesma identidade de voz nos dois idiomas.
+- Senhas com hash (argon2), tokens JWT de curta duração, HTTPS.
+- Custo de TTS controlado por cache e reuso de segmentos.
+- Troca de provedor de TTS/LLM sem alterar regras de negócio.
+- Ambiente reproduzível (Docker) para toda a equipe.
 
 ## Limitações conhecidas
 
